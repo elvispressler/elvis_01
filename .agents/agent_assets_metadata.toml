@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "_IFx9gZ0OHksNcbW5y6Ws"
+uri = "file://client/public/resume.html"
+type = "unspecified"
+title = "resume.html — Erich Florow"
