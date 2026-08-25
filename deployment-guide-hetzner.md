@@ -145,7 +145,7 @@ services:
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
       - "--certificatesresolvers.myresolver.acme.tlschallenge=true"
-      - "--certificatesresolvers.myresolver.acme.email=erich.florow@gmail.com" # WICHTIG: Deine Email
+      - "--certificatesresolvers.myresolver.acme.email=erich@florow.de" # WICHTIG: Deine Email
       - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
     ports:
       - "80:80"

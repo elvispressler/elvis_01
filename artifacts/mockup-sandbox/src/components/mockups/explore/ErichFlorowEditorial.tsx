@@ -4,7 +4,7 @@ export function ErichFlorowEditorial() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText("erich.florow@gmail.com");
+    navigator.clipboard.writeText("erich@florow.de");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -88,7 +88,7 @@ export function ErichFlorowEditorial() {
                 className="mt-3 inline-block text-xs uppercase tracking-widest border border-[#e05a2b] text-[#e05a2b] px-4 py-2 hover:bg-[#e05a2b] hover:text-white transition-colors"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                {copied ? "✓ Copied" : "erich.florow@gmail.com"}
+                {copied ? "✓ Copied" : "erich@florow.de"}
               </button>
             </div>
           </div>
@@ -221,7 +221,7 @@ export function ErichFlorowEditorial() {
               Beyond the Terminal
             </h2>
             <p className="text-sm leading-relaxed text-[#3a3a3a] italic">
-              Literature · Psychology · Philosophy · Open-Telemetry · Decency · Humility
+              Literature · Psychology · Philosophy · Open-Telemetry · Decency · Humility · wannaBe: Certified Kubernetes Administrator (CKA)
             </p>
           </div>
         </section>

@@ -9,7 +9,7 @@ export default function Home() {
   
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText("erich.florow@gmail.com");
+    navigator.clipboard.writeText("erich@florow.de");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -333,7 +333,8 @@ export default function Home() {
                   "philosophy",
                   "open-telemetry",
                   "decency",
-                  "humility"
+                  "humility",
+                  "wannaBe: Certified Kubernetes Administrator (CKA)"
                 ].map((interest, i, arr) => (
                   <div key={i} className="flex items-center gap-4 md:gap-8">
                     <span className="text-[10px] sm:text-sm md:text-lg font-display tracking-[0.1em] sm:tracking-[0.2em] lowercase text-white/60 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,0,128,0.5)] cursor-default transition-all duration-300">
@@ -357,9 +358,9 @@ export default function Home() {
             <p className="text-xs text-white/60 font-light tracking-[0.4em] uppercase">Turning wine into sweat</p>
           </div>
           <div className="flex flex-col md:flex-row justify-center items-center gap-12">
-            <a href={`mailto:erich.florow@gmail.com`} className="group space-y-2">
+            <a href={`mailto:erich@florow.de`} className="group space-y-2">
               <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 group-hover:text-[#ff0080]/80 transition-colors">Direct Terminal</div>
-              <div className="text-lg font-mono text-white/60 border-b border-white/10 group-hover:border-[#ff0080]/50 group-hover:text-[#ff0080] transition-all">erich.florow@gmail.com</div>
+              <div className="text-lg font-mono text-white/60 border-b border-white/10 group-hover:border-[#ff0080]/50 group-hover:text-[#ff0080] transition-all">erich@florow.de</div>
             </a>
             <a href="https://www.linkedin.com/in/erich-florow-68777571" target="_blank" rel="noopener noreferrer" className="group space-y-2">
               <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 group-hover:text-[#ff0080]/80 transition-colors">Professional Network</div>
