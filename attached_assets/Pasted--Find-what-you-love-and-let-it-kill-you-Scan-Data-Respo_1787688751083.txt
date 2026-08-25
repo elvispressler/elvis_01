@@ -1,0 +1,108 @@
+"Find what you love and let it kill you."
+Scan Data
+Response
+20+ Years Excellence
+Security
+Enterprise Ready
+Efficiency
+SLA Optimized
+Leadership
+Cross-Functional
+System Profile
+
+Reliable and experienced IT administrator and app lifecycle-Manager with over 20 years of professional experience in IT operations, system integration and ITSM service management. High level of expertise in managing business-critical IT infrastructures, migrations, and release/change management. Excellent communication and organizational skills, highly motivated, with a strong team spirit and the ability to independently handle complex tasks.
+Core Ops
+LinuxUnixWindowsKubernetesDockerJenkinsGitBash
+Data & API
+OraclePostgreSQLProgressSQLREST-APIs
+Scripting
+Shell-ScriptingPowerShellSQL/PL-SQLJAVARegex
+Observability
+SplunkElasticKibanaAutomic (UC4)
+Governance
+ITILBCMJira-ServiceDeskiET SolutionsIncident/Change/Release MgmtJiraConfluenceServiceNow
+Trajectory
+08/2020 – Present
+WWK Versicherungen
+System- & Application Manager
+KubernetesSplunkJira APIKnowledgeBaseJenkinsRancherGrafanaRelease Mgmt
+
+    —Release- and Changemanagement for central insurance systems
+    —Infrastructure migration from VM-based deployments to Kubernetes clusters
+    —KickOff central log-host
+    —workflow design Jira-API, scriptrunner, groovy
+    —decision-proofs for log host on ELK or Splunk, dashboarding - alertdesigns - data-extractions
+    —Documentation
+
+K8S Migration
+
+apps-transition to company-clusters
+Log Orchestration
+
+aiming zero-downtimes in owned apps - high quality exports/dashboards concerning reliability, expediency and design
+Jira Automation
+
+commited to make it easier - API - script-runner - groovy
+PLANS TO COME
+
+better and faster error-detecting, tuning automated tasks, incident-automation, SOAP to REST transition, open-telemetry
+10/2016 – 07/2020
+Gefasoft GmbH
+IT Service Manager
+ITILSLA MgmtGlobal SupportScrum
+
+    —Optimized global IT services for Automotive leaders: BMW, AUDI, VW, and MAN.
+    —Managed 24/7 emergency operations across international time zones.
+    —Full lifecycle ITIL management: Change projects, 2nd & 3rd level support.
+    —Established sustainable KPI and SLA improvement processes.
+    —Served as Scrum Master for cross-functional service teams.
+    —RCA
+
+01/1999 – 10/2016
+Accor Hotels, Central Europe
+Teamlead Hotel Systems / IT Applications
+Team LeadInternational RolloutsStandardizationISO
+
+    —Directed a 5-person team managing IT operations across Germany, Austria, and Eastern Europe.
+    —Orchestrated complex IT rollouts and transitions for new hotel locations.
+    —Standardized group-wide IT processes and ISO-compliant documentation.
+    —Managed critical interfaces with international partners like T-Systems, Oracle, and Amadeus.
+    —Led the IT re-integration and standardization of franchise partners.
+
+Infrastructure - Lifecycle - Monitoring
+Core Focus
+Agile & ITIL
+Methodology
+Enterprise Level
+Scale
+Continuous Improvement
+Mindset
+Language Modules
+DE
+German
+Native
+EN
+English
+Fluent
+ES
+Spanish
+Intermediate
+FR
+French
+Basic
+Beyond the Terminal
+literature•
+psychology•
+philosophy•
+open-telemetry•
+decency•
+humility•
+wannaBe: Certified Kubernetes Administrator (CKA)
+Connect_
+
+Turning wine into sweat
+Direct Terminal
+erich@florow.de
+Professional Network
+LinkedIn
+plain-text profile
