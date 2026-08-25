@@ -114,7 +114,7 @@ export function OperationsDossier() {
           <div>
             <div className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#b7e36b]"><span className="font-mono">01</span><span className="h-px w-8 bg-[#b7e36b]" />Profile</div>
             <p className="max-w-3xl text-xl leading-relaxed tracking-[-0.02em] text-[#d3ddda] sm:text-2xl">
-              Reliable and experienced IT administrator and application lifecycle manager with over 20 years of professional experience in IT operations, system integration, and ITSM service management. High level of expertise in managing business-critical IT infrastructures, migrations, and release/change management. Excellent communication and organizational skills, highly motivated, with a strong team spirit and the ability to independently handle complex tasks.
+              Reliable and experienced IT administrator and application lifecycle manager with over 20 years of professional experience in IT operations, system integration, and ITSM service management. I serve as a translator between technical teams and customers: I turn complex technical realities into clear, practical solutions, while translating business needs into actionable guidance for engineers. High level of expertise in managing business-critical IT infrastructures, migrations, and release/change management. Excellent communication and organizational skills, highly motivated, with a strong team spirit and the ability to independently handle complex tasks.
             </p>
             <p className="mt-7 font-mono text-xs leading-loose text-[#91a39d]">CORE FOCUS AREAS: Infrastructure · Lifecycle Management · Monitoring · Service &amp; Operations</p>
           </div>

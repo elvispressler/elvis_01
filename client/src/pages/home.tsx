@@ -180,7 +180,7 @@ export default function Home() {
               <div className="space-y-6">
                 <h2 className="font-display text-3xl uppercase tracking-widest bg-clip-text bg-gradient-to-r from-white to-white/40 text-transparent">System Profile</h2>
                 <p className="text-white/80 font-light leading-relaxed text-lg">
-                  Reliable and experienced IT administrator and app lifecycle-Manager with over 20 years of professional experience in IT operations, system integration and ITSM service management. High level of expertise in managing business-critical IT infrastructures, migrations, and release/change management. Excellent communication and organizational skills, highly motivated, with a strong team spirit and the ability to independently handle complex tasks.
+                  Reliable and experienced IT administrator and app lifecycle-Manager with over 20 years of professional experience in IT operations, system integration and ITSM service management. I serve as a translator between technical teams and customers: I turn complex technical realities into clear, practical solutions, while translating business needs into actionable guidance for engineers. High level of expertise in managing business-critical IT infrastructures, migrations, and release/change management. Excellent communication and organizational skills, highly motivated, with a strong team spirit and the ability to independently handle complex tasks.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-8">

@@ -115,7 +115,10 @@ export function ErichFlorowEditorial() {
             </h2>
             <p className="text-lg leading-relaxed text-[#2a2a2a]">
               Reliable IT administrator and application lifecycle manager with over 20 years in IT
-              operations, system integration, and ITSM service management. Deep expertise in
+              operations, system integration, and ITSM service management. I serve as a translator
+              between technical teams and customers: I turn complex technical realities into clear,
+              practical solutions, while translating business needs into actionable guidance for
+              engineers. Deep expertise in
               business-critical infrastructure, migrations, and release/change management.
               Strong communicator, highly motivated, team-first mindset.
             </p>

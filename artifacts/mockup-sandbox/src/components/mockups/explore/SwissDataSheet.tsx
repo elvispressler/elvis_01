@@ -120,7 +120,7 @@ export function SwissDataSheet() {
           <aside className="flex flex-col justify-between border-l-0 border-[#b8c0be] md:border-l md:pl-8">
             <div className="space-y-5 text-sm leading-relaxed text-[#465257]">
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#e6573f]">At a glance / 00</p>
-              <p>Reliable and experienced IT administrator and application lifecycle manager with over 20 years of professional experience in IT operations, system integration, and ITSM service management.</p>
+              <p>Reliable and experienced IT administrator and application lifecycle manager with over 20 years of professional experience in IT operations, system integration, and ITSM service management. I serve as a translator between technical teams and customers: I turn complex technical realities into clear, practical solutions, while translating business needs into actionable guidance for engineers.</p>
               <p>Business-critical infrastructure, migrations, release/change management. Excellent communication and organizational skills, highly motivated, with a strong team spirit and the ability to independently handle complex tasks.</p>
             </div>
             <button onClick={handleCopy} className="mt-10 flex w-full items-center justify-between border-b-2 border-[#e6573f] py-3 text-left text-xs font-bold tracking-[0.08em] text-[#e6573f] hover:bg-[#e6573f]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e6573f]" aria-label="Copy Erich Florow's email address">
