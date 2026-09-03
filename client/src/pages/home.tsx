@@ -1,20 +1,29 @@
 import { ScrollBackground } from "@/components/ScrollBackground";
 import { useState } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowDown, Terminal, Cpu, Database, Globe, Code2, Briefcase, Zap, Shield, BarChart3, Users, Check } from "lucide-react";
+import { motion, useMotionValueEvent, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { ArrowDown, ArrowUp, Terminal, Cpu, Database, Globe, Code2, Briefcase, Zap, Shield, BarChart3, Users, Check } from "lucide-react";
 
 export default function Home() {
   const { scrollY } = useScroll();
   const [copied, setCopied] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const centerFocusViewport = { once: false, margin: "-33% 0px -33% 0px" };
   const centerFocusTransition = { duration: 0.55, ease: "easeOut" as const };
   const focusRailOpacity = useTransform(scrollY, [0, 180, 600], [0, 0.16, 0.08]);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setShowScrollTop(latest > 500);
+  });
   
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
     navigator.clipboard.writeText("erich@florow.de");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
   
   // Scroll animations for hero section
@@ -190,38 +199,37 @@ export default function Home() {
 
             <div className="grid md:grid-cols-2 gap-16">
               <div className="space-y-6">
-                <h2 className="font-display text-3xl uppercase tracking-widest bg-clip-text bg-gradient-to-r from-white to-white/40 text-transparent">System Profile</h2>
-                <p className="text-white/80 font-light leading-relaxed text-lg">
+                <motion.h2
+                  whileInView={{ color: "#ff0080", textShadow: "0 0 14px rgba(255, 0, 128, 0.18)" }}
+                  transition={centerFocusTransition}
+                  viewport={centerFocusViewport}
+                  className="font-display text-3xl uppercase tracking-widest text-white/90 transition-colors duration-500"
+                >
+                  Professional Profile
+                </motion.h2>
+                <motion.p
+                  whileInView={{ color: "#ff0080" }}
+                  transition={centerFocusTransition}
+                  viewport={centerFocusViewport}
+                  className="text-white/80 font-light leading-relaxed text-lg transition-colors duration-500"
+                >
                   Reliable and experienced IT administrator and app lifecycle-Manager with over 20 years of professional experience in IT operations, system integration and ITSM service management. I serve as a translator between technical teams and customers: I turn complex technical realities into clear, practical solutions, while translating business needs into actionable guidance for engineers. High level of expertise in managing business-critical IT infrastructures, migrations, and release/change management. Excellent communication and organizational skills, highly motivated, with a strong team spirit and the ability to independently handle complex tasks.
-                </p>
+                </motion.p>
               </div>
               <div className="grid grid-cols-2 gap-8">
                 {skills.map((skill, i) => (
                   <div key={i} className="space-y-4 group/skill">
-                    <motion.h3
-                      whileInView={{ color: "#ff0080", borderColor: "rgba(255, 0, 128, 0.5)" }}
-                      transition={centerFocusTransition}
-                      viewport={centerFocusViewport}
-                      className="text-[10px] uppercase tracking-[0.4em] text-white/60 border-b border-white/10 pb-2 group-hover/skill:text-[#ff0080] group-hover/skill:border-[#ff0080]/50 transition-all duration-300"
-                    >
+                    <h3 className="text-[10px] uppercase tracking-[0.4em] text-white/60 border-b border-white/10 pb-2 group-hover/skill:text-[#ff0080] group-hover/skill:border-[#ff0080]/50 transition-all duration-300">
                       {skill.category}
-                    </motion.h3>
+                    </h3>
                     <div className="flex flex-wrap gap-2">
                       {skill.items.map((item, j) => (
-                        <motion.span
+                        <span
                           key={j}
-                          whileInView={{
-                            color: "#ff0080",
-                            borderColor: "rgba(255, 0, 128, 0.6)",
-                            backgroundColor: "rgba(255, 0, 128, 0.1)",
-                            boxShadow: "0 0 12px rgba(255, 0, 128, 0.12)"
-                          }}
-                          transition={centerFocusTransition}
-                          viewport={centerFocusViewport}
                           className="px-2 py-1 text-[10px] font-mono border border-white/10 bg-white/[0.03] text-white/60 hover:border-[#ff0080]/50 hover:bg-[#ff0080]/10 hover:text-[#ff0080] transition-all duration-300 rounded-sm cursor-default"
                         >
                           {item}
-                        </motion.span>
+                        </span>
                       ))}
                     </div>
                   </div>
@@ -357,8 +365,8 @@ export default function Home() {
           <div className="space-y-16">
             
             {/* Languages */}
-            <div className="relative left-1/2 w-screen -translate-x-1/2 border-y border-white/10 bg-black/10 px-6 py-12 text-center md:px-12 lg:px-20">
-              <div className="mx-auto max-w-7xl space-y-10">
+            <div className="w-full rounded-2xl border-y border-white/10 bg-black/10 px-2 py-12 text-center sm:px-4 md:px-8 lg:px-12">
+              <div className="mx-auto w-full max-w-6xl space-y-10">
                 <div className="flex items-center justify-center gap-4 md:gap-6">
                   <span className="h-px w-12 bg-gradient-to-r from-transparent to-white/30 md:w-24" />
                   <h2 className="font-display text-sm uppercase tracking-[0.38em] text-white/85 md:text-base">
@@ -366,23 +374,23 @@ export default function Home() {
                   </h2>
                   <span className="h-px w-12 bg-gradient-to-l from-transparent to-white/30 md:w-24" />
                 </div>
-                <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-                {[
-                  { lang: "German", level: "Native", code: "DE" },
-                  { lang: "English", level: "Fluent", code: "EN" },
-                  { lang: "Spanish", level: "Intermediate", code: "ES" },
-                  { lang: "French", level: "Basic", code: "FR" }
-                ].map((l, i) => (
-                  <div key={i} className="group flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-5 transition-all duration-300 hover:border-[#ff0080]/40 hover:bg-[#ff0080]/[0.06]">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] transition-all duration-300 group-hover:border-[#ff0080]/50 group-hover:bg-[#ff0080]/10">
-                      <span className="text-xs font-mono text-white/40 group-hover:text-[#ff0080]">{l.code}</span>
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6">
+                  {[
+                    { lang: "German", level: "Native", code: "DE" },
+                    { lang: "English", level: "Fluent", code: "EN" },
+                    { lang: "Spanish", level: "Intermediate", code: "ES" },
+                    { lang: "French", level: "Basic", code: "FR" }
+                  ].map((l, i) => (
+                    <div key={i} className="group flex min-h-32 min-w-0 flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-2 py-5 transition-all duration-300 hover:border-[#ff0080]/40 hover:bg-[#ff0080]/[0.06] sm:px-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] transition-all duration-300 group-hover:border-[#ff0080]/50 group-hover:bg-[#ff0080]/10">
+                        <span className="text-xs font-mono text-white/40 group-hover:text-[#ff0080]">{l.code}</span>
+                      </div>
+                      <div className="min-w-0 text-center">
+                        <div className="truncate text-[10px] uppercase tracking-[0.12em] text-white/80 transition-colors group-hover:text-white sm:tracking-widest">{l.lang}</div>
+                        <div className="text-[8px] uppercase tracking-[0.15em] text-white/40 sm:tracking-[0.2em]">{l.level}</div>
+                      </div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-[10px] uppercase tracking-widest text-white/80 transition-colors group-hover:text-white">{l.lang}</div>
-                      <div className="text-[8px] uppercase tracking-[0.2em] text-white/40">{l.level}</div>
-                    </div>
-                  </div>
-                ))}
+                  ))}
                 </div>
               </div>
             </div>
@@ -437,6 +445,24 @@ export default function Home() {
         </section>
 
       </main>
+
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.25 }}
+            onClick={handleScrollToTop}
+            aria-label="Scroll to top"
+            title="Scroll to top"
+            className="fixed bottom-5 right-5 z-[3] flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/25 text-white/55 shadow-lg shadow-black/20 backdrop-blur-md transition-colors hover:border-[#ff0080]/50 hover:bg-black/40 hover:text-[#ff0080] md:bottom-7 md:right-7"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
