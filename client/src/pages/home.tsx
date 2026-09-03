@@ -386,8 +386,8 @@ export default function Home() {
                         <span className="text-xs font-mono text-white/40 group-hover:text-[#ff0080]">{l.code}</span>
                       </div>
                       <div className="min-w-0 text-center">
-                        <div className="truncate text-[10px] uppercase tracking-[0.12em] text-white/80 transition-colors group-hover:text-white sm:tracking-widest">{l.lang}</div>
-                        <div className="text-[8px] uppercase tracking-[0.15em] text-white/40 sm:tracking-[0.2em]">{l.level}</div>
+                        <div className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-white/95 transition-colors group-hover:text-white sm:tracking-widest">{l.lang}</div>
+                        <div className="text-[9px] font-medium uppercase tracking-[0.15em] text-white/60 sm:tracking-[0.2em]">{l.level}</div>
                       </div>
                     </div>
                   ))}
