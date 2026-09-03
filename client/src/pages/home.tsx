@@ -8,6 +8,7 @@ export default function Home() {
   const [copied, setCopied] = useState(false);
   const centerFocusViewport = { once: false, margin: "-33% 0px -33% 0px" };
   const centerFocusTransition = { duration: 0.55, ease: "easeOut" as const };
+  const focusRailOpacity = useTransform(scrollY, [0, 180, 600], [0, 0.16, 0.08]);
   
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -78,9 +79,18 @@ export default function Home() {
   return (
     <div className="min-h-screen font-sans text-white selection:bg-white/20 overflow-x-hidden">
       <ScrollBackground />
+
+      {/* Full-viewport focus rail for the center-third scroll interaction */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-1/3 z-[1] h-1/3 border-y border-[#ff0080]/20 bg-gradient-to-b from-transparent via-[#ff0080]/[0.08] to-transparent"
+        style={{ opacity: focusRailOpacity }}
+      >
+        <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#ff0080]/40 to-transparent" />
+      </motion.div>
       
       {/* Hero Section */}
-      <section className="h-screen flex flex-col items-center justify-center relative p-6">
+      <section className="h-screen flex flex-col items-center justify-center relative z-[2] p-6">
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -124,7 +134,7 @@ export default function Home() {
       </section>
 
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-6 pb-32 space-y-40">
+      <main className="relative z-[2] max-w-6xl mx-auto px-6 pb-32 space-y-40">
         
         {/* Core Capabilities */}
         <section className="pt-20 space-y-20 relative">
@@ -344,28 +354,36 @@ export default function Home() {
 
         {/* Interests & Languages */}
         <section className="py-20 border-b border-white/5 overflow-hidden">
-          <div className="max-w-4xl mx-auto space-y-16">
+          <div className="space-y-16">
             
             {/* Languages */}
-            <div className="text-center space-y-8">
-              <h2 className="text-[10px] uppercase tracking-[0.5em] text-white/60">Language Modules</h2>
-              <div className="flex justify-center items-center gap-4 md:gap-12 flex-wrap">
+            <div className="relative left-1/2 w-screen -translate-x-1/2 border-y border-white/10 bg-black/10 px-6 py-12 text-center md:px-12 lg:px-20">
+              <div className="mx-auto max-w-7xl space-y-10">
+                <div className="flex items-center justify-center gap-4 md:gap-6">
+                  <span className="h-px w-12 bg-gradient-to-r from-transparent to-white/30 md:w-24" />
+                  <h2 className="font-display text-sm uppercase tracking-[0.38em] text-white/85 md:text-base">
+                    Language Modules
+                  </h2>
+                  <span className="h-px w-12 bg-gradient-to-l from-transparent to-white/30 md:w-24" />
+                </div>
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
                 {[
                   { lang: "German", level: "Native", code: "DE" },
                   { lang: "English", level: "Fluent", code: "EN" },
                   { lang: "Spanish", level: "Intermediate", code: "ES" },
                   { lang: "French", level: "Basic", code: "FR" }
                 ].map((l, i) => (
-                  <div key={i} className="group flex flex-col items-center gap-2">
-                    <div className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center group-hover:border-[#ff0080]/50 group-hover:bg-[#ff0080]/10 transition-all duration-300">
+                  <div key={i} className="group flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-5 transition-all duration-300 hover:border-[#ff0080]/40 hover:bg-[#ff0080]/[0.06]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] transition-all duration-300 group-hover:border-[#ff0080]/50 group-hover:bg-[#ff0080]/10">
                       <span className="text-xs font-mono text-white/40 group-hover:text-[#ff0080]">{l.code}</span>
                     </div>
                     <div className="text-center">
-                      <div className="text-[10px] uppercase tracking-widest text-white/80 group-hover:text-white transition-colors">{l.lang}</div>
+                      <div className="text-[10px] uppercase tracking-widest text-white/80 transition-colors group-hover:text-white">{l.lang}</div>
                       <div className="text-[8px] uppercase tracking-[0.2em] text-white/40">{l.level}</div>
                     </div>
                   </div>
                 ))}
+                </div>
               </div>
             </div>
 
