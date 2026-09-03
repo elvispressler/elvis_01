@@ -6,6 +6,8 @@ import { ArrowDown, Terminal, Cpu, Database, Globe, Code2, Briefcase, Zap, Shiel
 export default function Home() {
   const { scrollY } = useScroll();
   const [copied, setCopied] = useState(false);
+  const centerFocusViewport = { once: false, margin: "-33% 0px -33% 0px" };
+  const centerFocusTransition = { duration: 0.55, ease: "easeOut" as const };
   
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -186,14 +188,30 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-8">
                 {skills.map((skill, i) => (
                   <div key={i} className="space-y-4 group/skill">
-                    <h3 className="text-[10px] uppercase tracking-[0.4em] text-white/60 border-b border-white/10 pb-2 group-hover/skill:text-[#ff0080] group-hover/skill:border-[#ff0080]/50 transition-all duration-300">
+                    <motion.h3
+                      whileInView={{ color: "#ff0080", borderColor: "rgba(255, 0, 128, 0.5)" }}
+                      transition={centerFocusTransition}
+                      viewport={centerFocusViewport}
+                      className="text-[10px] uppercase tracking-[0.4em] text-white/60 border-b border-white/10 pb-2 group-hover/skill:text-[#ff0080] group-hover/skill:border-[#ff0080]/50 transition-all duration-300"
+                    >
                       {skill.category}
-                    </h3>
+                    </motion.h3>
                     <div className="flex flex-wrap gap-2">
                       {skill.items.map((item, j) => (
-                        <span key={j} className="px-2 py-1 text-[10px] font-mono border border-white/10 bg-white/[0.03] text-white/60 hover:border-[#ff0080]/50 hover:bg-[#ff0080]/10 hover:text-[#ff0080] transition-all duration-300 rounded-sm cursor-default">
+                        <motion.span
+                          key={j}
+                          whileInView={{
+                            color: "#ff0080",
+                            borderColor: "rgba(255, 0, 128, 0.6)",
+                            backgroundColor: "rgba(255, 0, 128, 0.1)",
+                            boxShadow: "0 0 12px rgba(255, 0, 128, 0.12)"
+                          }}
+                          transition={centerFocusTransition}
+                          viewport={centerFocusViewport}
+                          className="px-2 py-1 text-[10px] font-mono border border-white/10 bg-white/[0.03] text-white/60 hover:border-[#ff0080]/50 hover:bg-[#ff0080]/10 hover:text-[#ff0080] transition-all duration-300 rounded-sm cursor-default"
+                        >
                           {item}
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
                   </div>
@@ -219,18 +237,46 @@ export default function Home() {
                 className="group grid md:grid-cols-12 gap-8 md:gap-12"
               >
                 <div className="md:col-span-4 space-y-4 md:border-r md:border-white/5 md:pr-8">
-                  <span className="text-[10px] font-mono text-white/60 uppercase tracking-[0.4em] block">{exp.period}</span>
-                  <h3 className="text-2xl font-display uppercase tracking-widest text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#ff0080] transition-all duration-500 break-words">
+                  <motion.span
+                    whileInView={{ color: "#ff0080" }}
+                    transition={centerFocusTransition}
+                    viewport={centerFocusViewport}
+                    className="text-[10px] font-mono text-white/60 uppercase tracking-[0.4em] block"
+                  >
+                    {exp.period}
+                  </motion.span>
+                  <motion.h3
+                    whileInView={{ color: "#ff0080", textShadow: "0 0 14px rgba(255, 0, 128, 0.22)" }}
+                    transition={centerFocusTransition}
+                    viewport={centerFocusViewport}
+                    className="text-2xl font-display uppercase tracking-widest text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#ff0080] transition-all duration-500 break-words"
+                  >
                     {exp.company}
-                  </h3>
-                  <div className="text-xs font-mono text-white/60 uppercase tracking-widest leading-relaxed">
+                  </motion.h3>
+                  <motion.div
+                    whileInView={{ color: "#ff0080" }}
+                    transition={centerFocusTransition}
+                    viewport={centerFocusViewport}
+                    className="text-xs font-mono text-white/60 uppercase tracking-widest leading-relaxed"
+                  >
                     {exp.role}
-                  </div>
+                  </motion.div>
                   <div className="flex flex-wrap gap-2 pt-2">
                     {exp.tags.map((tag, j) => (
-                      <span key={j} className="text-[11px] uppercase tracking-widest px-3 py-1 border border-white/30 bg-white/10 text-white/80 hover:border-[#ff0080]/60 hover:bg-[#ff0080]/10 hover:text-[#ff0080] transition-all duration-300 cursor-default">
+                      <motion.span
+                        key={j}
+                        whileInView={{
+                          color: "#ff0080",
+                          borderColor: "rgba(255, 0, 128, 0.6)",
+                          backgroundColor: "rgba(255, 0, 128, 0.1)",
+                          boxShadow: "0 0 12px rgba(255, 0, 128, 0.12)"
+                        }}
+                        transition={centerFocusTransition}
+                        viewport={centerFocusViewport}
+                        className="text-[11px] uppercase tracking-widest px-3 py-1 border border-white/30 bg-white/10 text-white/80 hover:border-[#ff0080]/60 hover:bg-[#ff0080]/10 hover:text-[#ff0080] transition-all duration-300 cursor-default"
+                      >
                         {tag}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </div>
