@@ -147,10 +147,16 @@ export default function Home() {
         
         {/* Core Capabilities */}
         <section className="pt-20 space-y-20 relative">
-          <div className="absolute right-0 -top-8 z-10">
+          <div className="absolute right-0 -top-8 z-10 flex max-w-[calc(100vw-3rem)] flex-wrap justify-end gap-2">
+            <a
+              href="/resume.html"
+              className="inline-flex items-center rounded-full border border-white/10 bg-black/15 px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-white/55 transition-all duration-300 hover:border-[#ff0080]/40 hover:bg-[#ff0080]/[0.06] hover:text-[#ff0080] whitespace-nowrap"
+            >
+              Read Resume
+            </a>
             <button 
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-3 px-6 py-3 border border-white/20 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white rounded-full transition-all duration-300 backdrop-blur-md group relative overflow-hidden"
+              className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 px-4 py-3 text-white/80 transition-all duration-300 hover:bg-white/10 hover:text-white backdrop-blur-md group relative overflow-hidden md:px-6"
             >
               <AnimatePresence mode="wait">
                 {copied ? (
